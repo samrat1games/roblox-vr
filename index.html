@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roblox VR — Alpha 26.3.1</title>
-<meta name="description" content="Roblox VR for Android: Cardboard stereo, Joy-Con / Xbox / PlayStation controllers. Alpha 26.3.1.">
+<title>Roblox VR — Beta 2.4</title>
+<meta name="description" content="Roblox VR for Android: Cardboard stereo, Joy-Con / Xbox / PlayStation controllers. Beta 2.4.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=IBM+Plex+Sans:wght@500&display=swap">
@@ -96,6 +96,10 @@
   .gate.flash { color: var(--amber); }
   .ad-card.done { box-shadow: inset 0 0 0 1px #2f7d4f; }
   .ad-card.done b::after { content: " ✓"; color: #4cd68a; }
+  .download.off { background: #2a2d34; color: #7b808a; box-shadow: inset 0 0 0 1px #3a3f4b; }
+  .download.off:hover { background: #2a2d34; }
+  .download.off svg path { stroke: #7b808a; }
+  dialog button.ok { background: var(--blue); color: #fff; border: 0; border-radius: 8px; cursor: pointer; font: 800 16px/1 "Montserrat", system-ui, sans-serif; padding: 14px 28px; }
   .meta { margin: 0; color: var(--muted); font-size: 14px; }
 
   /* advertising cards (always under the download buttons, and in the pop-up on open) */
@@ -148,29 +152,34 @@
 </div>
 <main>
   <h1>Roblox VR<small data-i="sub"></small></h1>
-  <span class="badge">ALPHA 26.3.1</span>
+  <span class="badge">BETA 2.4</span>
   <p class="warn" data-i="warn"></p>
   <div class="downloads">
     <button type="button" class="download" id="dl">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.6 4.8 3.5c.8.6 1.9.1 2.1-.8l3-14.9c.2-1.1-.8-1.9-1.8-1.5Z" fill="#fff"/></svg>
       Telegram
     </button>
-    <a class="download alt" href="https://www.mediafire.com/file/ihel79wcohcl8am/RobloxVR-Alpha-26.3.1-build3222.apk/file" target="_blank" rel="noopener">
+    <button type="button" class="download off" id="mf" aria-disabled="true">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       MediaFire
-    </a>
+    </button>
   </div>
   <p class="meta" data-i="meta"></p>
   <div class="ads" id="ads"></div>
 </main>
 <footer data-i="foot"></footer>
 
+<dialog id="dlg">
+  <p data-i="mf"></p>
+  <button type="button" class="ok" id="ok">OK</button>
+</dialog>
+
 <dialog id="ad" aria-label="Advertising">
   <div class="top"><span class="adlabel" data-i="adg"></span><button type="button" class="x" id="adx" aria-label="Close">✕</button></div>
   <p class="gt" data-i="gt"></p>
   <div class="ads" id="adpop"></div>
   <p class="gate" id="gate" aria-live="polite"></p>
-  <a class="go locked" id="go" href="https://t.me/PhoneXRApk/9" target="_blank" rel="noopener" aria-disabled="true"><span data-i="gob"></span></a>
+  <a class="go locked" id="go" href="https://t.me/PhoneXRApk/12" target="_blank" rel="noopener" aria-disabled="true"><span data-i="gob"></span></a>
 </dialog>
 
 
@@ -178,9 +187,10 @@
   const T = {
     ru: {
       sub: "По праздникам 1 фпс",
-      warn: "<b>Альфа-версия.</b> В ней есть баги: возможны вылеты, просадки FPS и неточное управление. Мы работаем над исправлениями.",
-      meta: "Alpha 26.3.1 · Roblox 2.741 / 2.742 (3218 / 3222) · ~148 МБ · Android 8+",
+      warn: "<b>Бета-версия.</b> Возможны баги: вылеты, просадки FPS и неточное управление. Мы продолжаем исправлять.",
+      meta: "Beta 2.4 · Roblox 2.741 / 2.742 / 2.745 · ~150 МБ · Android 8+",
       foot: "Неофициальный проект, не связан с Roblox Corporation.",
+      mf: "MediaFire временно не работает. Скачайте из Telegram.",
       adg: "РЕКЛАМА",
       gt: "Перед скачиванием",
       gob: "Скачать из Telegram",
@@ -193,9 +203,10 @@
     },
     en: {
       sub: "1 FPS on holidays",
-      warn: "<b>Alpha release.</b> It has bugs: crashes, FPS drops and imprecise controls are possible. We are working on fixes.",
-      meta: "Alpha 26.3.1 · Roblox 2.741 / 2.742 (3218 / 3222) · ~148 MB · Android 8+",
+      warn: "<b>Beta release.</b> Bugs are possible: crashes, FPS drops and imprecise controls. We keep fixing them.",
+      meta: "Beta 2.4 · Roblox 2.741 / 2.742 / 2.745 · ~150 MB · Android 8+",
       foot: "Unofficial project, not affiliated with Roblox Corporation.",
+      mf: "MediaFire is temporarily not working. Please download from Telegram.",
       adg: "AD",
       gt: "Before you download",
       gob: "Download from Telegram",
@@ -208,9 +219,10 @@
     },
     pt: {
       sub: "1 FPS nos feriados",
-      warn: "<b>Versão alfa.</b> Ela tem bugs: travamentos, quedas de FPS e controles imprecisos são possíveis. Estamos trabalhando nas correções.",
-      meta: "Alpha 26.3.1 · Roblox 2.741 / 2.742 (3218 / 3222) · ~148 MB · Android 8+",
+      warn: "<b>Versão beta.</b> Bugs são possíveis: travamentos, quedas de FPS e controles imprecisos. Continuamos corrigindo.",
+      meta: "Beta 2.4 · Roblox 2.741 / 2.742 / 2.745 · ~150 MB · Android 8+",
       foot: "Projeto não oficial, sem relação com a Roblox Corporation.",
+      mf: "O MediaFire está temporariamente fora do ar. Baixe pelo Telegram.",
       adg: "PUBLICIDADE",
       gt: "Antes de baixar",
       gob: "Baixar pelo Telegram",
@@ -253,6 +265,9 @@
   document.getElementById("adx").addEventListener("click", () => ad.close());
   ad.addEventListener("click", e => { if (e.target === ad) ad.close(); });
   // Download gate: open every advertised channel, come back, wait 15 s. (It cannot verify a subscription - it only tracks visits.)
+  const dlg = document.getElementById("dlg");
+  document.getElementById("mf").addEventListener("click", () => dlg.showModal());
+  document.getElementById("ok").addEventListener("click", () => dlg.close());
   const dl = document.getElementById("dl"), gate = document.getElementById("gate"), go = document.getElementById("go");
   let st = { open: {}, done: {} }, left = 0, timer = null, lang = "en";
   try { st = JSON.parse(localStorage.getItem("gate1")) || st; } catch (e) {}
@@ -282,7 +297,7 @@
   });
   // The Telegram button opens the check window (or goes straight to the download once the check is done).
   dl.addEventListener("click", () => {
-    if (allDone()) { window.open("https://t.me/PhoneXRApk/9", "_blank", "noopener"); return; }
+    if (allDone()) { window.open("https://t.me/PhoneXRApk/12", "_blank", "noopener"); return; }
     render();
     try { ad.showModal(); } catch (e) {}
   });
